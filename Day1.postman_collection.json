@@ -1,0 +1,259 @@
+{
+	"info": {
+		"_postman_id": "6b91af8e-2530-4e4b-9ff0-7e0224c14fc9",
+		"name": "Day1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "50763882",
+		"_collection_link": "https://vishnurmohan96-8862675.postman.co/workspace/Vishnu-Mohan's-Workspace~1583c0cb-4d44-4b5c-8a4e-aaf10e5186da/collection/50763882-6b91af8e-2530-4e4b-9ff0-7e0224c14fc9?action=share&source=collection_link&creator=50763882"
+	},
+	"item": [
+		{
+			"name": "Get1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects?id=ff8081819782e69e019b112ed8e95561",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "ff8081819782e69e019b112ed8e95561"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Post1",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Apple Mac\",\r\n   \"data\": {\r\n      \"year\": 2019,\r\n      \"price\": 1849.99,\r\n      \"CPU model\": \"Intel Core i9\",\r\n      \"Hard disk size\": \"1 TB\"\r\n   }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://api.restful-api.dev/objects"
+			},
+			"response": []
+		},
+		{
+			"name": "Put1",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"name\": \"Apple MacBook Pro 16\",\r\n   \"data\": {\r\n      \"year\": 2019,\r\n      \"price\": 2049.99,\r\n      \"CPU model\": \"Intel Core i9\",\r\n      \"Hard disk size\": \"1 TB\",\r\n      \"color\": \"silver\"\r\n   }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://api.restful-api.dev/objects/ff8081819782e69e019b1120aac15528"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": "https://api.restful-api.dev/objects/ff8081819782e69e019b112ed8e95561"
+			},
+			"response": []
+		},
+		{
+			"name": "Basic_Auth",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Your test name\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    console.log(jsonData)\r",
+							"    pm.expect(jsonData.authenticated).to.eql(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": {
+						"password": "password",
+						"username": "postman"
+					}
+				},
+				"method": "GET",
+				"header": [],
+				"url": "https://postman-echo.com/basic-auth"
+			},
+			"response": []
+		},
+		{
+			"name": "Get All",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"name property should be equal to 'Apple Watch Series 8'\",function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.name).equal(\"Apple Watch Series 8\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"id property should be equal to '8'\",function () {\r",
+							"    const response = pm.response.json()\r",
+							"    pm.expect(response.id).equal(\"8\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"response has 'Content-Type' header\", function(){\r",
+							"    const header = pm.response.headers.has(\"Content-Type\");\r",
+							"    console.log(header);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"response has a 'session_token' cookie\", function() {\r",
+							"    const cookie = pm.response.cookies.has(\"session_token\");\r",
+							"    console.log(cookie);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Log all response cookies\", function () {\r",
+							"    const allCookies = pm.cookies.toObject();\r",
+							"    console.log(\"Response Cookies:\", allCookies);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"verify no cookies\", function() {\r",
+							"    pm.expect(pm.cookies.count()).to.equal(0);\r",
+							"});\r",
+							"\r",
+							"// pm.test(\"color property should be equal to 'Red'\",function () {\r",
+							"//     const response = pm.response.json();\r",
+							"//     pm.expect(response.Color).equal(\"Red\");\r",
+							"// });"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{baseURL}}/objects/8"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Failure",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Your test name\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.eql([]);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects?id=ff89",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "ff89"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		}
+	]
+}
